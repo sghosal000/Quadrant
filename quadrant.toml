@@ -1,0 +1,17 @@
+# quadrant.toml — application / runtime configuration.
+
+[catalog]
+path = "data/hygdata_v41.csv"
+
+mag_limit = 6.5
+
+[catalog.columns]
+ra = "ra"        # right ascension, in HOURS (converted to radians on load)
+dec = "dec"      # declination, in degrees
+mag = "mag"      # apparent visual magnitude
+proper = "proper"  # common name (mostly empty)
+hd = "hd"        # Henry Draper id (fallback label)
+hr = "hr"        # Harvard Revised / Bright Star id (fallback label)
+
+[run]
+seed = 0
