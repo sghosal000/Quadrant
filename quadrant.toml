@@ -2,7 +2,6 @@
 
 [catalog]
 path = "data/hygdata_v41.csv"
-
 mag_limit = 6.5
 
 [catalog.columns]
