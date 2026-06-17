@@ -41,10 +41,6 @@ def angular_separation(v1: np.ndarray, v2: np.ndarray) -> float:
         v2 (ndarray): Second unit vector [x, y, z]
     Returns:
         float | ndarray: Angular separation in radians, in [0, π]
-
-    Uses the robust atan2(‖v1 × v2‖, v1 · v2) form, which stays accurate for
-    small angles (unlike bare arccos, which is flat near 1). axis=-1 lets it
-    work for a single vector (3,) or a stack of them (..., 3).
     """
     v1 = np.asarray(v1)
     v2 = np.asarray(v2)
@@ -56,10 +52,6 @@ def angular_separation(v1: np.ndarray, v2: np.ndarray) -> float:
 def cone_radius_to_chord(theta_rad: float) -> float:
     """
     Convert an angular cone radius to the 3-D chord radius for a ball query.
-
-    A cone of angular radius θ on the unit sphere is exactly a Euclidean ball of
-    radius 2·sin(θ/2) (the Phase 1 kd-tree searches in chord distance). Monotonic
-    increasing on [0, π], so nearest-in-chord == nearest-in-angle.
     Args:
         theta_rad (float): Angular radius in radians
     Returns:

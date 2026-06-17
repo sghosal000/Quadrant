@@ -8,7 +8,6 @@ import pytest
 
 from quadrant.config import Config, load_config
 
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
 REAL_CONFIG = REPO_ROOT / "quadrant.toml"
 
